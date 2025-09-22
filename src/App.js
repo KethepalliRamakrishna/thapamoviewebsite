@@ -1,19 +1,23 @@
 import React from 'react'
 import Home from './Home'
-import SingleMovie from './SingleMovie'
+import SinglePage from './SinglePage'
 import Error from './Error'
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { Routes, Route } from 'react-router-dom'
+import Movies from './Movies'
 
 const App = () => {
   return (
     <div>
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path='movie/:id' element={<SingleMovie />} />'
-          <Route path='*' element={<Error />} />
-        </Routes>
-      </BrowserRouter>
+
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/movie/:id" element={<SinglePage />} />
+        <Route path="*" element={<Error />} />
+        <Route path="/movies" element={<Movies />} />
+
+      </Routes>
+
+
     </div>
   )
 }

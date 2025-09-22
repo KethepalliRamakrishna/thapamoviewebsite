@@ -1,9 +1,14 @@
-import React from 'react'
-
+//import React, { useContext } from 'react';
+//import { AppContext } from './Context';
+import { useGlobalContext } from './Context';
 const Home = () => {
+    //  const name = useContext(AppContext);
+    const name = useGlobalContext();
     return (
         <div>
-            <h1>Home Page</h1>
+            <h1>{name}</h1>
+
+
         </div>
     )
 }
