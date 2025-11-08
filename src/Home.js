@@ -1,13 +1,16 @@
 //import React, { useContext } from 'react';
 //import { AppContext } from './Context';
-import { useGlobalContext } from './Context';
+//import { useGlobalContext } from './Context';
+import Search from './Search';
+import Movies from './Movies';
 const Home = () => {
     //  const name = useContext(AppContext);
-    const name = useGlobalContext();
+    // const name = useGlobalContext();
     return (
         <div>
-            <h1>{name}</h1>
 
+            <Search />
+            <Movies />
 
         </div>
     )

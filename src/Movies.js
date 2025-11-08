@@ -1,26 +1,31 @@
-import { useGlobalContext } from "./Context";
+import React from 'react'
+import { useGlobalContext } from './Context'
+import { NavLink } from 'react-router-dom';
 
 const Movies = () => {
-    const { isLoading, isError, movie } = useGlobalContext();
-
-    if (isLoading) {
-        return <h2>Loading...</h2>;
-    }
-
-    if (isError.show) {
-        return <h2>{isError.msg}</h2>;
-    }
-
+    const { movie } = useGlobalContext();
     return (
-        <div>
-            {movie.map((curMovie) => (
-                <div key={curMovie.imdbID}>
-                    <h2>{curMovie.Title}</h2>
-                    <p>{curMovie.Year}</p>
-                </div>
-            ))}
-        </div>
-    );
-};
+        <section className="movie-page">
+            <div className="grid grid-4-col">
+                {movie.map((curMovie) => {
+                    const { imdbID, Title, Poster } = curMovie;
+                    return (
+                        <NavLink to={`movie/${imdbID}  `}>
+                            <div className="card" >
+                                <div className="card-info">
+                                    <h2>{Title}</h2>
+                                    <img src={Poster} alt={imdbID} />
+                                </div>
+                            </div>
+                        </NavLink>
+                    )
+                })}
+            </div>
 
-export default Movies;
+        </section>
+    )
+
+}
+
+export default Movies
+

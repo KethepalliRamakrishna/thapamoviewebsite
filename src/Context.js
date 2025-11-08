@@ -16,19 +16,19 @@ const AppProvider = ({ children }) => {
 
     const [isLoading, setIsLoading] = useState(true);
     const [movie, setMovie] = useState([]);
-    const [isError, setError] = useState({ show: "false", msg: "" });
+    const [isError, setIsError] = useState({ show: "false", msg: "" });
     const getMovies = async (url) => {
         try {
-            const response = await fetch(url);
-            const data = await response.json();
+            const res = await fetch(url);
+            const data = await res.json();
             console.log(data)
-            if (data.response === "true") {
+            if (data.Response === "True") {
                 setIsLoading(false);
-                setMovie(data.search)
+                setMovie(data.Search)
             } else {
-                setError({
+                setIsError({
                     show: true,
-                    msg: data.error
+                    msg: data.Error
                 })
             }
         } catch (error) {
@@ -38,9 +38,11 @@ const AppProvider = ({ children }) => {
     useEffect(() => {
         getMovies(API_URL)
     }, []);
-    return <AppContext.Provider value={{ isLoading, isError, movie }}>
-        {children}
-    </AppContext.Provider>
+    return (
+        <AppContext.Provider value={{ isLoading, isError, movie }}>
+            {children}
+        </AppContext.Provider>
+    )
 }
 
 const useGlobalContext = () => {
